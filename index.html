@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Pengaturan dasar halaman -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Planner - aplikasi sederhana untuk mencatat dan memantau tugas harianmu.">
+  <title>Smart Planner</title>
+
+  <!-- Menghubungkan file CSS (tampilan) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== HEADER: nama aplikasi dan deskripsi singkat ========== -->
+  <header class="app-header" id="app-header">
+    <h1 class="app-title" id="app-title">Smart Planner</h1>
+    <p class="app-description" id="app-description">
+      Catat tugasmu, pantau progresnya, dan selesaikan satu per satu.
+    </p>
+  </header>
+
+  <!-- ========== KONTEN UTAMA ========== -->
+  <main class="app-main" id="app-main">
+
+    <!-- ===== Bagian 1: Form tambah tugas ===== -->
+    <section class="task-form-section" id="task-form-section" aria-labelledby="form-heading">
+      <h2 class="section-title" id="form-heading">Tambah Tugas</h2>
+
+      <!-- JavaScript akan "mendengarkan" event submit pada form ini -->
+      <form class="task-form" id="task-form">
+        <label class="visually-hidden" for="task-input">Nama tugas</label>
+
+        <!-- Input untuk mengetik nama tugas -->
+        <input
+          type="text"
+          class="task-input"
+          id="task-input"
+          name="task"
+          placeholder="Contoh: Belajar JavaScript"
+          autocomplete="off"
+          required
+        >
+
+        <!-- Tombol untuk mengirim form -->
+        <button type="submit" class="add-task-button" id="add-task-button">
+          Tambah Tugas
+        </button>
+      </form>
+    </section>
+
+    <!-- ===== Bagian 2: Statistik tugas ===== -->
+    <section class="stats-section" id="stats-section" aria-labelledby="stats-heading">
+      <h2 class="section-title" id="stats-heading">Statistik</h2>
+
+      <div class="stats-container">
+
+        <!-- Kartu: Total Tugas -->
+        <article class="stat-card" id="stat-total">
+          <h3 class="stat-label">Total Tugas</h3>
+          <p class="stat-value" id="total-tasks">0</p>
+        </article>
+
+        <!-- Kartu: Tugas Selesai -->
+        <article class="stat-card" id="stat-completed">
+          <h3 class="stat-label">Tugas Selesai</h3>
+          <p class="stat-value" id="completed-tasks">0</p>
+        </article>
+
+        <!-- Kartu: Tugas Belum Selesai -->
+        <article class="stat-card" id="stat-pending">
+          <h3 class="stat-label">Tugas Belum Selesai</h3>
+          <p class="stat-value" id="pending-tasks">0</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== Bagian 3: Daftar tugas ===== -->
+    <section class="task-list-section" id="task-list-section" aria-labelledby="list-heading">
+      <h2 class="section-title" id="list-heading">Daftar Tugas</h2>
+
+      <!-- Pesan ketika daftar kosong (JavaScript akan menampilkan/menyembunyikannya) -->
+      <p class="empty-message" id="empty-message">
+        Belum ada tugas. Yuk, tambahkan tugas pertamamu!
+      </p>
+
+      <!-- Daftar tugas (awalnya kosong, nanti diisi oleh JavaScript) -->
+      <ul class="task-list" id="task-list"></ul>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="app-footer" id="app-footer">
+    <p>&copy; 2026 Smart Planner</p>
+  </footer>
+
+  <!-- Menghubungkan file JavaScript (logika). Diletakkan di akhir agar HTML dimuat lebih dulu -->
+  <script src="script.js"></script>
+</body>
+</html>
